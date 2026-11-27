@@ -137,12 +137,12 @@
 <script type="module">
   /* Même configuration que sur index.html */
   const firebaseConfig = {
-    apiKey: "A_REMPLACER",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
+    apiKey: "AIzaSyDd-S7k9ZNWP_Ii-VQZsGaD2m9tGUdl77Q",
+    authDomain: "eclat-beaute-e500d.firebaseapp.com",
+    projectId: "eclat-beaute-e500d",
+    storageBucket: "eclat-beaute-e500d.firebasestorage.app",
+    messagingSenderId: "275753203472",
+    appId: "1:275753203472:web:71b6151fbaa19cb331d795"
   };
   const DEMO = firebaseConfig.apiKey === "A_REMPLACER";
   let initializeApp, getFirestore, collection, query, where, orderBy, onSnapshot, doc, updateDoc, writeBatch,
@@ -161,7 +161,7 @@
     doc = (db, col, id) => ({ col, id });
     signInWithEmailAndPassword = async () => { sessionStorage.setItem('al-in', '1'); authCb && authCb({}); };
     signOut = async () => { sessionStorage.removeItem('al-in'); authCb && authCb(null); };
-    onAuthStateChanged = (a, cb) => { authCb = cb; cb(sessionStorage.getItem('al-in') ? {} : null); };
+    onAuthStateChanged = (a, cb) => { authCb = cb; setTimeout(() => cb(sessionStorage.getItem('al-in') ? {} : null)); };
     onSnapshot = (q, cb) => {
       let prev = null;
       const emit = () => {

@@ -137,6 +137,8 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
+function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5); return m === '00' ? h + ' h' : h + ' h ' + m; }
+
   /* Même configuration que sur index.html */
   const firebaseConfig = {
     apiKey: "A_REMPLACER",
@@ -151,7 +153,7 @@
   (function seed(){
     const d0 = new Date(); const ds = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
     if (localStorage.getItem('demo-eclat-v') === ds(0)) return;
-    const L = [{"d": 0, "barber": "sofia", "barberName": "Sofia", "ref": "E1A2", "name": "Camille D.", "phone": "(514) 555-0111", "service": "Pose de gel", "price": 60, "duration": 60, "time": "10:00", "slots": ["10:00", "10:30"], "status": "terminee"}, {"d": 0, "barber": "amelie", "barberName": "Am\u00e9lie", "ref": "E3B4", "name": "Sarah L.", "phone": "(514) 555-0112", "service": "Extensions classiques", "price": 120, "duration": 90, "time": "11:00", "slots": ["11:00", "11:30", "12:00"]}, {"d": 0, "barber": "ines", "barberName": "In\u00e8s", "ref": "E5C6", "name": "M\u00e9lissa P.", "phone": "(514) 555-0113", "service": "Soin \u00e9clat", "price": 80, "duration": 60, "time": "13:30", "slots": ["13:30", "14:00"]}, {"d": 0, "barber": "sofia", "barberName": "Sofia", "ref": "E7D8", "name": "Jade T.", "phone": "(514) 555-0114", "service": "Gel + nail art", "price": 75, "duration": 90, "time": "15:00", "slots": ["15:00", "15:30", "16:00"]}, {"d": 1, "barber": "amelie", "barberName": "Am\u00e9lie", "ref": "E9F1", "name": "No\u00e9mie G.", "phone": "(514) 555-0115", "service": "Rehaussement + teinture", "price": 85, "duration": 60, "time": "10:30", "slots": ["10:30", "11:00"]}, {"d": 1, "barber": "sofia", "barberName": "Sofia", "ref": "E2G3", "name": "Laura V.", "phone": "(514) 555-0116", "service": "Remplissage gel", "price": 50, "duration": 60, "time": "14:00", "slots": ["14:00", "14:30"]}];
+    const L = [{"d": 0, "barber": "sofia", "barberName": "Sofia", "ref": "E1A2", "name": "Camille D.", "phone": "514 555-0111", "service": "Pose de gel", "price": 60, "duration": 60, "time": "10:00", "slots": ["10:00", "10:30"], "status": "terminee"}, {"d": 0, "barber": "amelie", "barberName": "Am\u00e9lie", "ref": "E3B4", "name": "Sarah L.", "phone": "514 555-0112", "service": "Extensions classiques", "price": 120, "duration": 90, "time": "11:00", "slots": ["11:00", "11:30", "12:00"]}, {"d": 0, "barber": "ines", "barberName": "In\u00e8s", "ref": "E5C6", "name": "M\u00e9lissa P.", "phone": "514 555-0113", "service": "Soin \u00e9clat", "price": 80, "duration": 60, "time": "13:30", "slots": ["13:30", "14:00"]}, {"d": 0, "barber": "sofia", "barberName": "Sofia", "ref": "E7D8", "name": "Jade T.", "phone": "514 555-0114", "service": "Gel + nail art", "price": 75, "duration": 90, "time": "15:00", "slots": ["15:00", "15:30", "16:00"]}, {"d": 1, "barber": "amelie", "barberName": "Am\u00e9lie", "ref": "E9F1", "name": "No\u00e9mie G.", "phone": "514 555-0115", "service": "Rehaussement + teinture", "price": 85, "duration": 60, "time": "10:30", "slots": ["10:30", "11:00"]}, {"d": 1, "barber": "sofia", "barberName": "Sofia", "ref": "E2G3", "name": "Laura V.", "phone": "514 555-0116", "service": "Remplissage gel", "price": 50, "duration": 60, "time": "14:00", "slots": ["14:00", "14:30"]}];
     localStorage.setItem('demo-eclat', JSON.stringify(L.map(r => ({ ...r, date: ds(r.d), id: ds(r.d) + '_' + r.barber + '_' + r.time, status: r.status || 'confirmee', createdAt: Date.now() - 3600e3 }))));
     localStorage.setItem('demo-eclat-v', ds(0));
   })();
@@ -253,7 +255,7 @@
         beep();
         const r = resas.find(x => x.id === added[added.length - 1]);
         const d = new Date(r.date + 'T00:00');
-        toast(`💜 Nouveau RDV${r.barberName ? ' avec ' + r.barberName : ''} : ${r.name}, ${JOURS[d.getDay()]} ${d.getDate()} à ${r.time.replace(':', ' h ')}`);
+        toast(`💜 Nouveau RDV${r.barberName ? ' avec ' + r.barberName : ''} : ${r.name}, ${JOURS[d.getDay()]} ${d.getDate()} à ${qcT(r.time)}`);
       }
       first = false;
     }, err => {
@@ -311,7 +313,7 @@
            <button class="act del" data-del="${r.id}">Annuler</button>`
         : `<button class="act" data-id="${r.id}" data-s="confirmee">↺ Rétablir</button>`;
       return `<article class="rdv ${r.status}${next && next.id === r.id ? ' next' : ''}${added.includes(r.id) ? ' new' : ''}">
-        <div class="time">${esc(r.time.replace(':', 'h'))}<small>→ ${end.replace(':', 'h')}</small></div>
+        <div class="time">${esc(qcT(r.time))}<small>→ ${qcT(end)}</small></div>
         <div class="who"><b>${esc(r.name)}${badge}</b>
           <span class="svc">${r.barberName && who === 'all' ? `<span class="chip">💅 ${esc(r.barberName)}</span>` : ''}${esc(r.service)} · ${Number(r.price)} $ · #${esc(r.ref)}</span><br>
           <a href="tel:${esc(r.phone)}">📞 ${esc(r.phone)}</a></div>

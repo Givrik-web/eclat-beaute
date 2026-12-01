@@ -2,6 +2,15 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<script>
+  /* Langue : choix mémorisé, sinon langue du navigateur */
+  window.LANG = (() => { let l = null; try { l = localStorage.getItem('givrik-demo-lang'); } catch (e) {}
+    if (l !== 'fr' && l !== 'en') { const p = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr'; l = /^fr/i.test(p) ? 'fr' : 'en'; }
+    return l; })();
+  document.documentElement.lang = window.LANG;
+</script>
+<style>.lang-toggle{position:fixed;left:16px;bottom:16px;z-index:60;padding:9px 14px;border-radius:50px;border:1px solid rgba(127,127,127,.45);background:rgba(20,20,24,.82);color:#fff;font:600 13px/1 system-ui,sans-serif;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(8px);min-height:38px}.lang-toggle:hover{border-color:currentColor}</style>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Éclat Beauté — Ongles, cils & soins à Montréal</title>
 <meta name="description" content="Manucure, pose de gel, extensions de cils, sourcils et soins du visage. Réservez en ligne avec votre technicienne préférée.">
@@ -571,19 +580,19 @@ drawCats(); drawPros(); refreshDays();
 
 /* ---------- Chatbot ---------- */
 const BOT = [
-  { k:['horaire','heure','ouvert','ferm','quand'], a:"On est ouvertes du mardi au dimanche : mar 10 h – 19 h, mer et jeu 10 h – 20 h, ven 9 h – 20 h, sam 9 h – 17 h, dim 10 h – 17 h. Fermé le lundi." },
+  { k:['horaire','heure','ouvert','ferm','quand','hour','open','when'], a:"On est ouvertes du mardi au dimanche : mar 10 h – 19 h, mer et jeu 10 h – 20 h, ven 9 h – 20 h, sam 9 h – 17 h, dim 10 h – 17 h. Fermé le lundi." },
   { k:['gel','remplissage','manucure','ongle','nail','pédicure','pedicure'], a:"Manucure 35 $, pose de gel 60 $, remplissage 50 $, gel + nail art 75 $ et pédicure spa 55 $. Sofia est notre experte ongles 💅", go:'ongles' },
-  { k:['cil','lash','rehauss'], a:"Extensions classiques 120 $, volume 150 $, rehaussement + teinture 85 $. C'est Amélie qui s'occupe des cils.", go:'cils' },
-  { k:['sourcil','laminage','épil','epil'], a:"Épilation des sourcils 20 $ et laminage + teinture 70 $.", go:'sourcils' },
+  { k:['cil','lash','rehauss','eyelash'], a:"Extensions classiques 120 $, volume 150 $, rehaussement + teinture 85 $. C'est Amélie qui s'occupe des cils.", go:'cils' },
+  { k:['sourcil','laminage','brow','épil','epil'], a:"Épilation des sourcils 20 $ et laminage + teinture 70 $.", go:'sourcils' },
   { k:['visage','soin','peau','facial'], a:"Soin éclat 80 $ (60 min) et soin hydratant profond 110 $ (90 min), avec Inès.", go:'visage' },
-  { k:['prix','combien','tarif','coût','cout'], a:"Ça va de 20 $ (sourcils) à 150 $ (extensions de cils volume). Tous les prix sont dans la section Services. Une catégorie en particulier ?" },
-  { k:['annul','retard','déplacer','deplacer','changer'], a:"Pas de souci ! Merci d'annuler ou de déplacer au moins 24 h à l'avance, en nous appelant au 514 555-0147. Au-delà de 15 min de retard, on devra peut-être raccourcir le soin." },
-  { k:['adresse','où','situé','metro','métro','stationnement','parking'], a:"On est au 4321, avenue du Mont-Royal Est, à 5 min du métro Mont-Royal. Stationnement dans les rues voisines." },
-  { k:['réserv','reserv','rendez','rdv','dispo','place'], a:"Vous pouvez réserver en 1 minute avec le formulaire, je vous y amène 👇", go:true },
-  { k:['hygiène','hygiene','stéril','steril','propre'], a:"Nos outils en métal sont stérilisés après chaque cliente, et les limes sont à usage unique." },
-  { k:['cadeau','carte-cadeau','carte cadeau'], a:"Oui, on vend des cartes-cadeaux en salon, du montant de votre choix 🎁" },
+  { k:['prix','combien','tarif','coût','cout','price','cost','how much'], a:"Ça va de 20 $ (sourcils) à 150 $ (extensions de cils volume). Tous les prix sont dans la section Services. Une catégorie en particulier ?" },
+  { k:['annul','retard','déplacer','deplacer','changer','cancel','late','reschedul'], a:"Pas de souci ! Merci d'annuler ou de déplacer au moins 24 h à l'avance, en nous appelant au 514 555-0147. Au-delà de 15 min de retard, on devra peut-être raccourcir le soin." },
+  { k:['adresse','où','situé','metro','métro','stationnement','parking','address','where','located'], a:"On est au 4321, avenue du Mont-Royal Est, à 5 min du métro Mont-Royal. Stationnement dans les rues voisines." },
+  { k:['réserv','reserv','rendez','rdv','dispo','place','book','appointment'], a:"Vous pouvez réserver en 1 minute avec le formulaire, je vous y amène 👇", go:true },
+  { k:['hygiène','hygiene','stéril','steril','propre','clean','steril'], a:"Nos outils en métal sont stérilisés après chaque cliente, et les limes sont à usage unique." },
+  { k:['cadeau','carte-cadeau','carte cadeau','gift'], a:"Oui, on vend des cartes-cadeaux en salon, du montant de votre choix 🎁" },
   { k:['bonjour','salut','allo','hello','hey'], a:"Bonjour 💜 Je peux vous renseigner sur les prix, les horaires ou vous aider à réserver." },
-  { k:['merci'], a:"Avec plaisir ! À bientôt chez Éclat Beauté 💜" }
+  { k:['merci','thank'], a:"Avec plaisir ! À bientôt chez Éclat Beauté 💜" }
 ];
 const QUICK = ['Prix des ongles', 'Extensions de cils', 'Horaires', 'Annulation', 'Réserver'];
 let opened = false;
@@ -671,6 +680,55 @@ if (firebaseConfig.apiKey === "A_REMPLACER") {
     return id;
   };
 }
+</script>
+<script>
+  /* Français / anglais : bouton FR/EN. Les textes fixes et ceux affichés par le site sont traduits ici (dictionnaire + règles). */
+  (() => {
+    const EN = window.LANG === 'en';
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.id = 'lang-toggle'; btn.className = 'lang-toggle';
+    btn.textContent = EN ? 'FR' : 'EN';
+    btn.setAttribute('aria-label', EN ? 'Voir le site en français' : 'View the site in English');
+    btn.onclick = () => { try { localStorage.setItem('givrik-demo-lang', EN ? 'fr' : 'en'); } catch (e) {} location.reload(); };
+    document.body.appendChild(btn);
+    if (!EN) return;
+    const DICT = {"Lundi": "Monday", "Mardi": "Tuesday", "Mercredi": "Wednesday", "Jeudi": "Thursday", "Vendredi": "Friday", "Samedi": "Saturday", "Dimanche": "Sunday", "lundi": "Monday", "mardi": "Tuesday", "mercredi": "Wednesday", "jeudi": "Thursday", "vendredi": "Friday", "samedi": "Saturday", "dimanche": "Sunday", "janvier": "January", "février": "February", "mars": "March", "avril": "April", "mai": "May", "juin": "June", "juillet": "July", "août": "August", "septembre": "September", "octobre": "October", "novembre": "November", "décembre": "December", "Lun": "Mon", "Mar": "Tue", "Mer": "Wed", "Jeu": "Thu", "Ven": "Fri", "Sam": "Sat", "Dim": "Sun", "Auj.": "Today", "Dem.": "Tmrw", "Fermé": "Closed", "Nom": "Name", "Cellulaire": "Cell phone", "Téléphone": "Phone", "Adresse": "Address", "Horaires": "Hours", "Réservation": "Booking", "Services": "Services", "Contact": "Contact", "Réserver": "Book", "Voir les prix": "See prices", "Politique de confidentialité": "Privacy policy", "Confidentialité": "Privacy", "C'est réservé !": "You're booked!", "Prendre un autre rendez-vous": "Book another appointment", "Vos coordonnées servent seulement à tester ce site de démonstration.": "Your details are only used to test this demo site.", "Peu importe": "No preference", "Itinéraire": "Directions", "Afficher la carte": "Show map", "Annuler": "Cancel", "Déplacer": "Reschedule", "Terminé": "Done", "Fermer": "Close", "Envoyer": "Send", "Matin": "Morning", "Après-midi": "Afternoon", "Soir": "Evening", "Aujourd'hui": "Today", "Demain": "Tomorrow", "aujourd'hui": "today", "demain": "tomorrow", "Manucure classique": "Classic manicure", "Pose de gel": "Gel nails", "Remplissage gel": "Gel fill", "Gel + nail art": "Gel + nail art", "Pédicure spa": "Spa pedicure", "Extensions classiques": "Classic lash extensions", "Extensions volume": "Volume lash extensions", "Rehaussement + teinture": "Lash lift + tint", "Épilation sourcils": "Eyebrow waxing", "Laminage + teinture": "Brow lamination + tint", "Soin éclat": "Glow facial", "Soin hydratant profond": "Deep hydrating facial", "Limage, cuticules, vernis": "Filing, cuticles, polish", "Couleur au choix, tenue 3 semaines": "Any colour, lasts 3 weeks", "Aux 3 semaines": "Every 3 weeks", "Motifs, french, strass": "Designs, French, rhinestones", "Bain, exfoliation, massage": "Soak, scrub, massage", "Effet naturel, cil à cil": "Natural look, lash by lash", "Effet glamour": "Glamorous look", "Tenue 6 à 8 semaines": "Lasts 6 to 8 weeks", "À la cire ou à la pince": "Wax or tweezers", "Effet discipliné et fourni": "Tamed, fuller look", "Nettoyage, exfoliation, masque": "Cleanse, exfoliation, mask", "Pour peaux sèches ou sensibles": "For dry or sensitive skin", "Éclat Beauté": "Éclat Beauté", "L'équipe": "The team", "Couleurs": "Colours", "Ongles · Cils · Sourcils · Soins": "Nails · Lashes · Brows · Facials", "Prenez soin de vous,": "Take care of yourself,", "on s'occupe du reste.": "we'll handle the rest.", "Un salon lumineux au cœur du Plateau. Choisissez votre soin, votre technicienne et votre heure : la réservation se fait en 1 minute, 24 h sur 24.": "A bright salon in the heart of the Plateau. Choose your treatment, your technician and your time: booking takes 1 minute, 24/7.", "Prendre rendez-vous": "Book an appointment", "Sofia, Amélie et Inès": "Sofia, Amélie and Inès", "vous attendent": "are waiting for you", "Réservé en 1 min": "Booked in 1 min", "Sans appeler": "No phone call", "Gel « Lilas doux »": "“Soft lilac” gel", "Couleur du mois": "Colour of the month", "Services & prix": "Services & prices", "Des soins": "Treatments", "faits avec soin": "done with care", "Des produits de qualité, du matériel stérilisé et des prix clairs, sans surprise.": "Quality products, sterilized tools and clear prices, no surprises.", "Ongles": "Nails", "Cils": "Lashes", "Sourcils": "Brows", "Soins visage": "Facials", "Choisissez": "Choose", "votre": "your", "technicienne": "technician", "Chacune a ses spécialités. Vous avez une préférée ? Réservez directement avec elle.": "Each one has her specialties. Have a favourite? Book directly with her.", "Experte ongles & nail art": "Nail & nail art expert", "Cils & sourcils": "Lashes & brows", "Soins visage & ongles": "Facials & nails", "Nuancier": "Colour chart", "Les couleurs": "The colours", "de la saison": "of the season", "Plus de 200 teintes de gel en salon. Voici les favorites du moment.": "Over 200 gel shades in the salon. Here are the current favourites.", "Lilas doux": "Soft lilac", "Rose poudré": "Powder pink", "Bordeaux": "Burgundy", "Nude": "Nude", "Minuit": "Midnight", "Or mat": "Matte gold", "Votre moment,": "Your moment,", "en 1 minute": "in 1 minute", "Choisissez un soin, puis votre technicienne ou la première disponible. Vous recevez la confirmation tout de suite.": "Choose a treatment, then your technician or the first available. You get the confirmation right away.", "💜 Un empêchement ? Merci d'annuler au moins 24 h à l'avance, pour laisser la place à une autre cliente.": "💜 Can't make it? Please cancel at least 24 hours ahead so another client can take the spot.", "Votre soin": "Your treatment", "Votre technicienne": "Your technician", "La 1re disponible": "First available", "Le jour": "Day", "L'heure": "Time", "Choisissez d'abord un soin.": "Choose a treatment first.", "Confirmer le rendez-vous": "Confirm appointment", "Éclat Beauté — entreprise fictive, site de démonstration · 4321, av. du Mont-Royal Est": "Éclat Beauté — fictional business, demo site · 4321 Mont-Royal Ave. East", "Site et chatbot par": "Site and chatbot by", "Givrik": "Givrik", "Espace équipe": "Staff area", "Assistante Éclat": "Éclat assistant", "Répond tout de suite": "Replies right away", "Prix des ongles": "Nail prices", "Extensions de cils": "Lash extensions", "Annulation": "Cancellation", "Réserver →": "Book →", "Choisissez un soin.": "Choose a treatment.", "Choisissez un jour.": "Choose a day.", "Choisissez une heure.": "Choose a time.", "Entrez votre nom et un numéro de téléphone valide.": "Enter your name and a valid phone number.", "Ce créneau vient d'être pris. Choisissez une autre heure.": "This slot was just taken. Choose another time.", "Réservation en cours…": "Booking…", "Le rendez-vous n'a pas pu être envoyé. Vérifiez votre connexion et réessayez.": "The appointment couldn't be sent. Check your connection and try again.", "On est ouvertes du mardi au dimanche : mar 10 h – 19 h, mer et jeu 10 h – 20 h, ven 9 h – 20 h, sam 9 h – 17 h, dim 10 h – 17 h. Fermé le lundi.": "We're open Tuesday to Sunday: Tue 10 am – 7 pm, Wed and Thu 10 am – 8 pm, Fri 9 am – 8 pm, Sat 9 am – 5 pm, Sun 10 am – 5 pm. Closed Monday.", "Manucure 35 $, pose de gel 60 $, remplissage 50 $, gel + nail art 75 $ et pédicure spa 55 $. Sofia est notre experte ongles 💅": "Manicure $35, gel nails $60, fill $50, gel + nail art $75 and spa pedicure $55. Sofia is our nail expert 💅", "Extensions classiques 120 $, volume 150 $, rehaussement + teinture 85 $. C'est Amélie qui s'occupe des cils.": "Classic extensions $120, volume $150, lash lift + tint $85. Amélie takes care of lashes.", "Épilation des sourcils 20 $ et laminage + teinture 70 $.": "Eyebrow waxing $20 and brow lamination + tint $70.", "Soin éclat 80 $ (60 min) et soin hydratant profond 110 $ (90 min), avec Inès.": "Glow facial $80 (60 min) and deep hydrating facial $110 (90 min), with Inès.", "Ça va de 20 $ (sourcils) à 150 $ (extensions de cils volume). Tous les prix sont dans la section Services. Une catégorie en particulier ?": "From $20 (brows) to $150 (volume lash extensions). All prices are in the Services section. A specific category?", "Pas de souci ! Merci d'annuler ou de déplacer au moins 24 h à l'avance, en nous appelant au 514 555-0147. Au-delà de 15 min de retard, on devra peut-être raccourcir le soin.": "No problem! Please cancel or reschedule at least 24 hours ahead by calling 514 555-0147. If you're more than 15 min late, we may have to shorten the treatment.", "On est au 4321, avenue du Mont-Royal Est, à 5 min du métro Mont-Royal. Stationnement dans les rues voisines.": "We're at 4321 Mont-Royal Avenue East, 5 min from Mont-Royal metro. Parking on nearby streets.", "Vous pouvez réserver en 1 minute avec le formulaire, je vous y amène 👇": "You can book in 1 minute with the form, I'll take you there 👇", "Nos outils en métal sont stérilisés après chaque cliente, et les limes sont à usage unique.": "Our metal tools are sterilized after every client, and files are single-use.", "Oui, on vend des cartes-cadeaux en salon, du montant de votre choix 🎁": "Yes, we sell gift cards in the salon, for any amount 🎁", "Bonjour 💜 Je peux vous renseigner sur les prix, les horaires ou vous aider à réserver.": "Hello 💜 I can tell you about prices, hours or help you book.", "Avec plaisir ! À bientôt chez Éclat Beauté 💜": "My pleasure! See you soon at Éclat Beauté 💜", "Bonne question ! Le plus simple est de nous appeler au 514 555-0147, ou de réserver directement en ligne.": "Good question! The easiest is to call us at 514 555-0147, or book directly online.", "Bonjour 💜 Je suis l'assistante de Éclat Beauté. Prix, horaires, réservation… demandez-moi !": "Hello 💜 I'm the Éclat Beauté assistant. Prices, hours, booking… just ask!", "×": "×", "S": "S", "A": "A", "I": "I"};
+    const ATTR = {"Votre nom": "Your name", "Ouvrir le clavardage": "Open chat", "Assistante Éclat Beauté": "Éclat Beauté assistant", "Fermer": "Close", "Posez votre question…": "Ask your question…", "Envoyer": "Send"};
+    const META = {"title": "Éclat Beauté — Nail, lash and beauty salon in Montreal (demo)", "desc": "Éclat Beauté, nail, lash and facial salon on the Plateau in Montreal. Book online with your favourite technician. Demo site by Givrik."};
+    // Heures : « 14 h 30 » -> « 2:30 pm »
+    const enT = (h, m) => { h = Number(h); const h12 = h % 12 || 12; return `${h12}${m && m !== '00' ? ':' + m : ''} ${h < 12 ? 'am' : 'pm'}`; };
+    const times = s => s.replace(/\b(\d{1,2}) h (\d{2})\b/g, (_, h, m) => enT(h, m)).replace(/\b(\d{1,2}) h\b(?! ?\d)/g, (_, h) => enT(h)).replace(/(\d+(?:[.,]\d+)?) \$/g, '$$$1');
+    const RULES = [["^Présente : (.+)$", "Here: $1"], ["^Réserver avec (.+)$", "Book with $1"], ["^(.+) · (\\d+) min$", "{$1} · $2 min"], ["^(.+) avec (.+), le (.+) à (.+)\\. À bientôt, (.+) !$", "{$1} with $2, {$3} at $4. See you soon, $5!"], ["^(dimanche|lundi|mardi|mercredi|jeudi|vendredi|samedi) (\\d{1,2}) (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)$", "{$1}, {$3} $2"], ["^(Dimanche|Lundi|Mardi|Mercredi|Jeudi|Vendredi|Samedi) (\\d{1,2}) (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)$", "{$1}, {$3} $2"], ["^(\\d+) \\$ · (\\d+) min$", "$1 $ · $2 min"], ["^(\\d+) min · (.+)$", "$1 min · {$2}"], ["^(.+) – (.+)$", "{$1} – {$2}"]].map(([re, out]) => [new RegExp(re), out]);
+    const tr = k => {
+      if (DICT[k] !== undefined) return DICT[k];
+      for (const [re, out] of RULES) if (re.test(k)) return times(k.replace(re, out).replace(/\{([^}]+)\}/g, (_, w) => DICT[w] !== undefined ? DICT[w] : w).replace(/\b(Lun|Mar|Mer|Jeu|Ven|Sam|Dim)\b/g, d => DICT[d] || d));
+      if (/^[\d\s:h–\-·$min]+$/.test(k) && /\d h\b|\$|min/.test(k)) return times(k);
+      return null;
+    };
+    const SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/;
+    const node = n => {
+      if (n.__tr === n.nodeValue) return;
+      const raw = n.nodeValue, k = raw.trim();
+      if (!k || !n.parentElement || SKIP.test(n.parentElement.tagName) || n.parentElement.closest('[data-no-tr]')) return;
+      const v = tr(k);
+      if (v !== null && v !== k) { n.nodeValue = raw.replace(k, v); }
+      n.__tr = n.nodeValue;
+    };
+    const attrs = el => ['alt','aria-label','placeholder','title'].forEach(a => { const v = el.getAttribute && el.getAttribute(a); if (v && ATTR[v]) el.setAttribute(a, ATTR[v]); });
+    const walk = root => {
+      if (root.nodeType === 3) return node(root);
+      if (root.nodeType !== 1) return;
+      attrs(root); root.querySelectorAll('[alt],[aria-label],[placeholder],[title]').forEach(attrs);
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); while (w.nextNode()) node(w.currentNode);
+    };
+    walk(document.body);
+    new MutationObserver(ms => ms.forEach(m => {
+      if (m.type === 'characterData') node(m.target);
+      else m.addedNodes.forEach(walk);
+    })).observe(document.body, { childList: true, subtree: true, characterData: true });
+    if (META.title) document.title = META.title;
+    if (META.desc) document.querySelectorAll('meta[name="description"],meta[property="og:description"]').forEach(m => m.setAttribute('content', META.desc));
+  })();
 </script>
 </body>
 </html>
